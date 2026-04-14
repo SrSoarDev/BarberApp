@@ -1,4 +1,6 @@
 using BarberApp.Application.TimeBlocks.Commands.CreateTimeBlock;
+using BarberApp.Application.TimeBlocks.Commands.UpdateTimeBlock;
+using BarberApp.Application.TimeBlocks.Commands.DeleteTimeBlock;
 using BarberApp.Application.TimeBlocks.Queries.GetTimeBlocks;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
@@ -18,5 +20,20 @@ public class TimeBlocksController : ApiControllerBase
     public async Task<ActionResult<int>> CreateTimeBlock(CreateTimeBlockCommand command)
     {
         return await Mediator.Send(command);
+    }
+
+    [HttpPut("{id}")]
+    public async Task<ActionResult> Update(int id, UpdateTimeBlockCommand command)
+    {
+        if (id != command.Id) return BadRequest();
+        await Mediator.Send(command);
+        return NoContent();
+    }
+
+    [HttpDelete("{id}")]
+    public async Task<ActionResult> Delete(int id)
+    {
+        await Mediator.Send(new DeleteTimeBlockCommand(id));
+        return NoContent();
     }
 }

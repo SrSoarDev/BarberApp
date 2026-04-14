@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("BarberApp.Application")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+afd26fbe803588867a1421db896cdaee0f596a64")]
 [assembly: System.Reflection.AssemblyProductAttribute("BarberApp.Application")]
 [assembly: System.Reflection.AssemblyTitleAttribute("BarberApp.Application")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

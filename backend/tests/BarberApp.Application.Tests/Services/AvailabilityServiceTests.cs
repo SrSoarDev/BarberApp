@@ -25,29 +25,21 @@ public class AvailabilityServiceTests
         var service = new AvailabilityService(context);
 
         var barberId = 1;
-        var date = new DateTime(2025, 05, 10); // Suppose it's a Thursday
+        var date = new DateOnly(2025, 05, 10); // Suppose it's a Thursday
 
-        context.Schedules.Add(new Schedule
+        // Add slots for 9:00 to 11:00 (8 slots)
+        for(int i = 0; i < 8; i++)
         {
-            Id = 1,
-            BarberId = barberId,
-            Date = DateOnly.FromDateTime(date),
-            StartTime = new TimeOnly(9, 0, 0),
-            EndTime = new TimeOnly(11, 0, 0),
-            IsActive = true
-        });
-
-        // Add a break between 10:00 and 10:30
-        context.TimeBlocks.Add(new TimeBlock
-        {
-            Id = 1,
-            BarberId = barberId,
-            Date = DateOnly.FromDateTime(date),
-            StartTime = new TimeOnly(10, 0, 0), // 10:00 AM
-            EndTime = new TimeOnly(10, 30, 0), // 10:30 AM
-            Reason = "Break",
-            IsActive = true
-        });
+            var isBlocked = (i == 4 || i == 5); // 10:00 and 10:15
+            context.Slots.Add(new Slot
+            {
+                BarberId = barberId,
+                Date = date,
+                StartTime = new TimeOnly(9, 0).AddMinutes(i * 15),
+                IsBlocked = isBlocked,
+                IsOccupied = false
+            });
+        }
 
         await context.SaveChangesAsync();
 
@@ -61,14 +53,14 @@ public class AvailabilityServiceTests
         // 10:30, 10:45
         Assert.Equal(6, slots.Count);
         
-        Assert.Contains(new TimeSpan(9, 0, 0), slots);
-        Assert.Contains(new TimeSpan(9, 15, 0), slots);
-        Assert.Contains(new TimeSpan(9, 30, 0), slots);
-        Assert.Contains(new TimeSpan(9, 45, 0), slots);
-        Assert.Contains(new TimeSpan(10, 30, 0), slots);
-        Assert.Contains(new TimeSpan(10, 45, 0), slots);
+        Assert.Contains(new TimeOnly(9, 0, 0), slots);
+        Assert.Contains(new TimeOnly(9, 15, 0), slots);
+        Assert.Contains(new TimeOnly(9, 30, 0), slots);
+        Assert.Contains(new TimeOnly(9, 45, 0), slots);
+        Assert.Contains(new TimeOnly(10, 30, 0), slots);
+        Assert.Contains(new TimeOnly(10, 45, 0), slots);
 
-        Assert.DoesNotContain(new TimeSpan(10, 0, 0), slots);
-        Assert.DoesNotContain(new TimeSpan(10, 15, 0), slots);
+        Assert.DoesNotContain(new TimeOnly(10, 0, 0), slots);
+        Assert.DoesNotContain(new TimeOnly(10, 15, 0), slots);
     }
 }

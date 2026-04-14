@@ -180,3 +180,4 @@ C:\Users\villa\Desktop\COSAS PARA NADA SOSPECHOSAS\DEV\BarberApp\backend\src\Bar
 C:\Users\villa\Desktop\COSAS PARA NADA SOSPECHOSAS\DEV\BarberApp\backend\src\BarberApp.Api\bin\Debug\net10.0\Swashbuckle.AspNetCore.Swagger.dll
 C:\Users\villa\Desktop\COSAS PARA NADA SOSPECHOSAS\DEV\BarberApp\backend\src\BarberApp.Api\bin\Debug\net10.0\Swashbuckle.AspNetCore.SwaggerGen.dll
 C:\Users\villa\Desktop\COSAS PARA NADA SOSPECHOSAS\DEV\BarberApp\backend\src\BarberApp.Api\bin\Debug\net10.0\Swashbuckle.AspNetCore.SwaggerUI.dll
+C:\Users\villa\Desktop\COSAS PARA NADA SOSPECHOSAS\DEV\BarberApp\backend\src\BarberApp.Api\obj\Debug\net10.0\BarberApp.API.sourcelink.json

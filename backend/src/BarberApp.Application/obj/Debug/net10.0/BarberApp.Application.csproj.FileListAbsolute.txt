@@ -13,3 +13,4 @@ C:\Users\villa\Desktop\COSAS PARA NADA SOSPECHOSAS\DEV\BarberApp\backend\src\Bar
 C:\Users\villa\Desktop\COSAS PARA NADA SOSPECHOSAS\DEV\BarberApp\backend\src\BarberApp.Application\obj\Debug\net10.0\refint\BarberApp.Application.dll
 C:\Users\villa\Desktop\COSAS PARA NADA SOSPECHOSAS\DEV\BarberApp\backend\src\BarberApp.Application\obj\Debug\net10.0\BarberApp.Application.pdb
 C:\Users\villa\Desktop\COSAS PARA NADA SOSPECHOSAS\DEV\BarberApp\backend\src\BarberApp.Application\obj\Debug\net10.0\ref\BarberApp.Application.dll
+C:\Users\villa\Desktop\COSAS PARA NADA SOSPECHOSAS\DEV\BarberApp\backend\src\BarberApp.Application\obj\Debug\net10.0\BarberApp.Application.sourcelink.json

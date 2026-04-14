@@ -1,3 +1,4 @@
+using BarberApp.Application.Common.Interfaces;
 using BarberApp.Application.Common.Interfaces.Persistence;
 using BarberApp.Domain.Entities;
 using MediatR;
@@ -9,8 +10,13 @@ public record CreateTimeBlockCommand(int BarberId, DateOnly Date, TimeOnly Start
 public class CreateTimeBlockCommandHandler : IRequestHandler<CreateTimeBlockCommand, int>
 {
     private readonly IApplicationDbContext _context;
+    private readonly ISlotService _slotService;
 
-    public CreateTimeBlockCommandHandler(IApplicationDbContext context) => _context = context;
+    public CreateTimeBlockCommandHandler(IApplicationDbContext context, ISlotService slotService)
+    {
+        _context = context;
+        _slotService = slotService;
+    }
 
     public async Task<int> Handle(CreateTimeBlockCommand request, CancellationToken cancellationToken)
     {
@@ -25,6 +31,7 @@ public class CreateTimeBlockCommandHandler : IRequestHandler<CreateTimeBlockComm
         };
 
         _context.TimeBlocks.Add(timeBlock);
+        await _slotService.MarkSlotsAsBlockedAsync(request.BarberId, request.Date, request.StartTime, request.EndTime, cancellationToken);
         await _context.SaveChangesAsync(cancellationToken);
 
         return timeBlock.Id;

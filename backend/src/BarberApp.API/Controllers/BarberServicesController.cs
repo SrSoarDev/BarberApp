@@ -1,4 +1,5 @@
 using BarberApp.Application.BarberServices.Commands.AssignService;
+using BarberApp.Application.BarberServices.Commands.UnassignBarberService;
 using BarberApp.Application.BarberServices.Commands.UpdateBarberService;
 using BarberApp.Application.BarberServices.Queries.GetBarberServices;
 using Microsoft.AspNetCore.Mvc;
@@ -24,6 +25,13 @@ public class BarberServicesController : ApiControllerBase
     {
         if (id != command.Id) return BadRequest();
         await Mediator.Send(command);
+        return NoContent();
+    }
+
+    [HttpDelete("{id}")]
+    public async Task<ActionResult> Unassign(int id)
+    {
+        await Mediator.Send(new UnassignBarberServiceCommand(id));
         return NoContent();
     }
 }

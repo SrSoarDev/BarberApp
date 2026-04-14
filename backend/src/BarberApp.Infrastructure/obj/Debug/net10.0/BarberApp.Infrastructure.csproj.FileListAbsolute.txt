@@ -15,3 +15,4 @@ C:\Users\villa\Desktop\COSAS PARA NADA SOSPECHOSAS\DEV\BarberApp\backend\src\Bar
 C:\Users\villa\Desktop\COSAS PARA NADA SOSPECHOSAS\DEV\BarberApp\backend\src\BarberApp.Infrastructure\obj\Debug\net10.0\refint\BarberApp.Infrastructure.dll
 C:\Users\villa\Desktop\COSAS PARA NADA SOSPECHOSAS\DEV\BarberApp\backend\src\BarberApp.Infrastructure\obj\Debug\net10.0\BarberApp.Infrastructure.pdb
 C:\Users\villa\Desktop\COSAS PARA NADA SOSPECHOSAS\DEV\BarberApp\backend\src\BarberApp.Infrastructure\obj\Debug\net10.0\ref\BarberApp.Infrastructure.dll
+C:\Users\villa\Desktop\COSAS PARA NADA SOSPECHOSAS\DEV\BarberApp\backend\src\BarberApp.Infrastructure\obj\Debug\net10.0\BarberApp.Infrastructure.sourcelink.json

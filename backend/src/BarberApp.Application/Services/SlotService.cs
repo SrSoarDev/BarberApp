@@ -68,4 +68,37 @@ public class SlotService : ISlotService
             await _context.SaveChangesAsync(cancellationToken);
         }
     }
+
+    public async Task MarkSlotsAsBlockedAsync(int barberId, DateOnly date, TimeOnly startTime, TimeOnly endTime, CancellationToken cancellationToken)
+    {
+        var slots = await _context.Slots
+            .Where(s => s.BarberId == barberId && s.Date == date && s.StartTime >= startTime && s.StartTime < endTime)
+            .ToListAsync(cancellationToken);
+
+        if (slots.Any(s => s.IsOccupied))
+        {
+            throw new Exception("Cannot block time because there are active appointments in this period.");
+        }
+
+        foreach (var slot in slots)
+        {
+            slot.IsBlocked = true;
+        }
+
+        await _context.SaveChangesAsync(cancellationToken);
+    }
+
+    public async Task UnmarkSlotsAsBlockedAsync(int barberId, DateOnly date, TimeOnly startTime, TimeOnly endTime, CancellationToken cancellationToken)
+    {
+        var slots = await _context.Slots
+            .Where(s => s.BarberId == barberId && s.Date == date && s.StartTime >= startTime && s.StartTime < endTime)
+            .ToListAsync(cancellationToken);
+
+        foreach (var slot in slots)
+        {
+            slot.IsBlocked = false;
+        }
+
+        await _context.SaveChangesAsync(cancellationToken);
+    }
 }

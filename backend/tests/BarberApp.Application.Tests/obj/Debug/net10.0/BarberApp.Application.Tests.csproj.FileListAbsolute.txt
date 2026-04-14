@@ -161,3 +161,4 @@ C:\Users\villa\Desktop\COSAS PARA NADA SOSPECHOSAS\DEV\BarberApp\backend\tests\B
 C:\Users\villa\Desktop\COSAS PARA NADA SOSPECHOSAS\DEV\BarberApp\backend\tests\BarberApp.Application.Tests\obj\Debug\net10.0\BarberApp.Application.Tests.pdb
 C:\Users\villa\Desktop\COSAS PARA NADA SOSPECHOSAS\DEV\BarberApp\backend\tests\BarberApp.Application.Tests\obj\Debug\net10.0\BarberApp.Application.Tests.genruntimeconfig.cache
 C:\Users\villa\Desktop\COSAS PARA NADA SOSPECHOSAS\DEV\BarberApp\backend\tests\BarberApp.Application.Tests\obj\Debug\net10.0\ref\BarberApp.Application.Tests.dll
+C:\Users\villa\Desktop\COSAS PARA NADA SOSPECHOSAS\DEV\BarberApp\backend\tests\BarberApp.Application.Tests\obj\Debug\net10.0\BarberApp.Application.Tests.sourcelink.json
