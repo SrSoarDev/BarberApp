@@ -51,8 +51,29 @@ export interface SlotDto {
   isBlocked: boolean;
 }
 
+export interface BarberServiceDto {
+  id: number;
+  barberId: number;
+  barberName: string;
+  serviceId: number;
+  serviceName: string;
+  price: number;
+  durationMinutes: number;
+}
+
+export interface ClientDto {
+  id: number;
+  name: string;
+  phone?: string;
+  email?: string;
+}
+
 // --- Barbers ---
 export const getBarbers = () => api.get<BarberDto[]>('/barbers').then(r => r.data);
+
+// --- Barber Services ---
+export const getBarberServices = (barberId: number) =>
+  api.get<BarberServiceDto[]>('/barberservices', { params: { barberId } }).then(r => r.data);
 
 // --- Schedules ---
 export const getSchedules = (barberId: number) =>
@@ -76,9 +97,17 @@ export const createTimeBlock = (data: {
 
 export const deleteTimeBlock = (id: number) => api.delete(`/timeblocks/${id}`);
 
+// --- Clients ---
+export const createClient = (data: { name: string; phone?: string; email?: string }) =>
+  api.post<number>('/clients', data).then(r => r.data);
+
 // --- Appointments ---
 export const getAppointments = (barberId: number, date: string) =>
   api.get<AppointmentDto[]>(`/appointments/${barberId}`, { params: { date } }).then(r => r.data);
+
+export const createAppointment = (data: {
+  barberId: number; clientId: number; serviceId: number; startDateTime: string;
+}) => api.post<number>('/appointments', data).then(r => r.data);
 
 export const cancelAppointment = (id: number) => api.delete(`/appointments/${id}`);
 
